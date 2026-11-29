@@ -13,8 +13,11 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AppointmentsRouteImport } from './routes/appointments'
 import { Route as MessagesRouteImport } from './routes/messages'
 import { Route as NotificationsRouteImport } from './routes/notifications'
+import { Route as ProfileRouteImport } from './routes/profile'
 import { Route as BookTutorIdRouteImport } from './routes/book.$tutorId'
 import { Route as BookingAppointmentIdRouteImport } from './routes/booking.$appointmentId'
+import { Route as TutorHubIndexRouteImport } from './routes/tutor-hub.index'
+import { Route as TutorHubAvailabilityRouteImport } from './routes/tutor-hub.availability'
 import { Route as TutorsIndexRouteImport } from './routes/tutors.index'
 import { Route as TutorsTutorIdRouteImport } from './routes/tutors.$tutorId'
 
@@ -38,6 +41,11 @@ const NotificationsRoute = NotificationsRouteImport.update({
   path: '/notifications',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ProfileRoute = ProfileRouteImport.update({
+  id: '/profile',
+  path: '/profile',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const BookTutorIdRoute = BookTutorIdRouteImport.update({
   id: '/book/$tutorId',
   path: '/book/$tutorId',
@@ -46,6 +54,16 @@ const BookTutorIdRoute = BookTutorIdRouteImport.update({
 const BookingAppointmentIdRoute = BookingAppointmentIdRouteImport.update({
   id: '/booking/$appointmentId',
   path: '/booking/$appointmentId',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TutorHubIndexRoute = TutorHubIndexRouteImport.update({
+  id: '/tutor-hub/',
+  path: '/tutor-hub/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TutorHubAvailabilityRoute = TutorHubAvailabilityRouteImport.update({
+  id: '/tutor-hub/availability',
+  path: '/tutor-hub/availability',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TutorsIndexRoute = TutorsIndexRouteImport.update({
@@ -64,9 +82,12 @@ export interface FileRoutesByFullPath {
   '/appointments': typeof AppointmentsRoute
   '/messages': typeof MessagesRoute
   '/notifications': typeof NotificationsRoute
+  '/profile': typeof ProfileRoute
   '/book/$tutorId': typeof BookTutorIdRoute
   '/booking/$appointmentId': typeof BookingAppointmentIdRoute
+  '/tutor-hub/availability': typeof TutorHubAvailabilityRoute
   '/tutors/$tutorId': typeof TutorsTutorIdRoute
+  '/tutor-hub/': typeof TutorHubIndexRoute
   '/tutors/': typeof TutorsIndexRoute
 }
 export interface FileRoutesByTo {
@@ -74,9 +95,12 @@ export interface FileRoutesByTo {
   '/appointments': typeof AppointmentsRoute
   '/messages': typeof MessagesRoute
   '/notifications': typeof NotificationsRoute
+  '/profile': typeof ProfileRoute
   '/book/$tutorId': typeof BookTutorIdRoute
   '/booking/$appointmentId': typeof BookingAppointmentIdRoute
+  '/tutor-hub/availability': typeof TutorHubAvailabilityRoute
   '/tutors/$tutorId': typeof TutorsTutorIdRoute
+  '/tutor-hub': typeof TutorHubIndexRoute
   '/tutors': typeof TutorsIndexRoute
 }
 export interface FileRoutesById {
@@ -85,9 +109,12 @@ export interface FileRoutesById {
   '/appointments': typeof AppointmentsRoute
   '/messages': typeof MessagesRoute
   '/notifications': typeof NotificationsRoute
+  '/profile': typeof ProfileRoute
   '/book/$tutorId': typeof BookTutorIdRoute
   '/booking/$appointmentId': typeof BookingAppointmentIdRoute
+  '/tutor-hub/availability': typeof TutorHubAvailabilityRoute
   '/tutors/$tutorId': typeof TutorsTutorIdRoute
+  '/tutor-hub/': typeof TutorHubIndexRoute
   '/tutors/': typeof TutorsIndexRoute
 }
 export interface FileRouteTypes {
@@ -97,9 +124,12 @@ export interface FileRouteTypes {
     | '/appointments'
     | '/messages'
     | '/notifications'
+    | '/profile'
     | '/book/$tutorId'
     | '/booking/$appointmentId'
+    | '/tutor-hub/availability'
     | '/tutors/$tutorId'
+    | '/tutor-hub/'
     | '/tutors/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -107,9 +137,12 @@ export interface FileRouteTypes {
     | '/appointments'
     | '/messages'
     | '/notifications'
+    | '/profile'
     | '/book/$tutorId'
     | '/booking/$appointmentId'
+    | '/tutor-hub/availability'
     | '/tutors/$tutorId'
+    | '/tutor-hub'
     | '/tutors'
   id:
     | '__root__'
@@ -117,9 +150,12 @@ export interface FileRouteTypes {
     | '/appointments'
     | '/messages'
     | '/notifications'
+    | '/profile'
     | '/book/$tutorId'
     | '/booking/$appointmentId'
+    | '/tutor-hub/availability'
     | '/tutors/$tutorId'
+    | '/tutor-hub/'
     | '/tutors/'
   fileRoutesById: FileRoutesById
 }
@@ -128,9 +164,12 @@ export interface RootRouteChildren {
   AppointmentsRoute: typeof AppointmentsRoute
   MessagesRoute: typeof MessagesRoute
   NotificationsRoute: typeof NotificationsRoute
+  ProfileRoute: typeof ProfileRoute
   BookTutorIdRoute: typeof BookTutorIdRoute
   BookingAppointmentIdRoute: typeof BookingAppointmentIdRoute
+  TutorHubAvailabilityRoute: typeof TutorHubAvailabilityRoute
   TutorsTutorIdRoute: typeof TutorsTutorIdRoute
+  TutorHubIndexRoute: typeof TutorHubIndexRoute
   TutorsIndexRoute: typeof TutorsIndexRoute
 }
 
@@ -164,6 +203,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof NotificationsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/profile': {
+      id: '/profile'
+      path: '/profile'
+      fullPath: '/profile'
+      preLoaderRoute: typeof ProfileRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/book/$tutorId': {
       id: '/book/$tutorId'
       path: '/book/$tutorId'
@@ -176,6 +222,20 @@ declare module '@tanstack/react-router' {
       path: '/booking/$appointmentId'
       fullPath: '/booking/$appointmentId'
       preLoaderRoute: typeof BookingAppointmentIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tutor-hub/': {
+      id: '/tutor-hub/'
+      path: '/tutor-hub'
+      fullPath: '/tutor-hub/'
+      preLoaderRoute: typeof TutorHubIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tutor-hub/availability': {
+      id: '/tutor-hub/availability'
+      path: '/tutor-hub/availability'
+      fullPath: '/tutor-hub/availability'
+      preLoaderRoute: typeof TutorHubAvailabilityRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/tutors/': {
@@ -200,9 +260,12 @@ const rootRouteChildren: RootRouteChildren = {
   AppointmentsRoute: AppointmentsRoute,
   MessagesRoute: MessagesRoute,
   NotificationsRoute: NotificationsRoute,
+  ProfileRoute: ProfileRoute,
   BookTutorIdRoute: BookTutorIdRoute,
   BookingAppointmentIdRoute: BookingAppointmentIdRoute,
+  TutorHubAvailabilityRoute: TutorHubAvailabilityRoute,
   TutorsTutorIdRoute: TutorsTutorIdRoute,
+  TutorHubIndexRoute: TutorHubIndexRoute,
   TutorsIndexRoute: TutorsIndexRoute,
 }
 export const routeTree = rootRouteImport

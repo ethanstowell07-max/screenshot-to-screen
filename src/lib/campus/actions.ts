@@ -334,3 +334,66 @@ export function markNotificationsRead(state: CampusState, role: Role, recipientI
 }
 
 export { isActive };
+
+export interface StudentProfileInput {
+  major: string;
+  year: string;
+  preferredFormat: MeetingFormat;
+}
+
+export function updateStudentProfile(
+  state: CampusState,
+  studentId: string,
+  input: StudentProfileInput,
+): ActionResult<undefined> {
+  if (!state.students.some((s) => s.id === studentId)) return fail("That student could not be found.");
+  const major = input.major.trim();
+  if (!major) return fail("Please enter your major.");
+  return ok(
+    {
+      ...state,
+      students: state.students.map((s) =>
+        s.id === studentId ? { ...s, major, year: input.year, preferredFormat: input.preferredFormat } : s,
+      ),
+    },
+    undefined,
+  );
+}
+
+export interface TutorProfileInput {
+  major: string;
+  year: string;
+  bio: string;
+  location: string;
+  courses: string[];
+  formats: MeetingFormat[];
+}
+
+export function updateTutorProfile(
+  state: CampusState,
+  tutorId: string,
+  input: TutorProfileInput,
+): ActionResult<undefined> {
+  if (!state.tutors.some((t) => t.id === tutorId)) return fail("That tutor could not be found.");
+  const major = input.major.trim();
+  const bio = input.bio.trim();
+  const location = input.location.trim();
+  if (!major) return fail("Please enter your major.");
+  if (!bio) return fail("Write a short bio so students know how you can help.");
+  if (bio.length > 500) return fail("Keep your bio under 500 characters.");
+  if (input.courses.length === 0) return fail("Choose at least one course you tutor.");
+  if (input.formats.length === 0) return fail("Choose at least one meeting format.");
+  if (input.formats.includes("in-person") && !location)
+    return fail("Add a meeting location for in-person sessions.");
+  return ok(
+    {
+      ...state,
+      tutors: state.tutors.map((t) =>
+        t.id === tutorId
+          ? { ...t, major, year: input.year, bio, location, courses: input.courses, formats: input.formats }
+          : t,
+      ),
+    },
+    undefined,
+  );
+}
