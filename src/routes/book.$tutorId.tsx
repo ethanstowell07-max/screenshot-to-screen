@@ -18,7 +18,7 @@ import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/book/$tutorId")({
   validateSearch: (search: Record<string, unknown>): { reschedule?: string } =>
-    typeof search.reschedule === "string" ? { reschedule: search.reschedule } : {},
+    typeof search["reschedule"] === "string" ? { reschedule: search["reschedule"] } : {},
   head: () => ({
     meta: [
       { title: "Schedule a Session · CampusConnect" },
@@ -136,8 +136,9 @@ function BookSession() {
   return (
     <div>
       <Link
-        to={existing ? "/appointments" : "/tutors/$tutorId"}
-        params={existing ? undefined : { tutorId: tutor.id }}
+        {...(existing
+          ? { to: "/appointments" as const }
+          : { to: "/tutors/$tutorId" as const, params: { tutorId: tutor.id } })}
         className="mb-6 inline-flex items-center gap-2 text-sm font-semibold text-muted-foreground hover:text-foreground"
       >
         <ArrowLeft className="h-4 w-4" /> {existing ? "My appointments" : `${tutor.name}'s profile`}
@@ -187,7 +188,7 @@ function BookSession() {
               <StepTitle n={2}>Date</StepTitle>
               <AvailabilityCalendar
                 today={toDateKey(now)}
-                lastDay={days[days.length - 1]}
+                lastDay={days[days.length - 1] ?? toDateKey(now)}
                 openCounts={openCounts}
                 selected={date}
                 onSelect={(d) => {

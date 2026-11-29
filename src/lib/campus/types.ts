@@ -61,7 +61,7 @@ export interface Appointment {
   note: string;
   createdAt: string;
   rescheduledCount: number;
-  declineReason?: string;
+  declineReason?: string | undefined;
 }
 
 export type NotificationKind =

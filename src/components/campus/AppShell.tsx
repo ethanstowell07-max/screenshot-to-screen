@@ -111,7 +111,7 @@ function Header({ state }: { state: CampusState }) {
             <Link
               key={item.to}
               to={item.to}
-              activeOptions={{ exact: item.exact }}
+              activeOptions={{ exact: item.exact ?? false }}
               className="rounded-full px-3.5 py-2 text-sm font-semibold text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
               activeProps={{ className: "bg-secondary text-primary" }}
             >
@@ -160,7 +160,7 @@ function BottomNav({ state }: { state: CampusState }) {
           <Link
             key={item.to}
             to={item.to}
-            activeOptions={{ exact: item.exact }}
+            activeOptions={{ exact: item.exact ?? false }}
             className="flex flex-1 flex-col items-center gap-1 py-2.5 text-[11px] font-semibold text-muted-foreground"
             activeProps={{ className: "text-primary" }}
           >

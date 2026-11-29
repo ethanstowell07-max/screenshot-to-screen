@@ -12,7 +12,7 @@ import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/messages")({
   validateSearch: (search: Record<string, unknown>): { with?: string } =>
-    typeof search.with === "string" ? { with: search.with } : {},
+    typeof search["with"] === "string" ? { with: search["with"] } : {},
   head: () => ({
     meta: [
       { title: "Messages · CampusConnect" },
@@ -76,7 +76,10 @@ function Messages() {
     e.preventDefault();
     if (!pair) return;
     const res = runAction((s, n) => sendMessage(s, { ...pair, from: me.role, body: draft }, n));
-    if (!res.ok) return toast.error(res.error);
+    if (!res.ok) {
+      toast.error(res.error);
+      return;
+    }
     setDraft("");
   };
 

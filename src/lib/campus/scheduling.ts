@@ -58,7 +58,7 @@ interface SlotOptions {
   /** The student booking — their own active sessions block overlapping slots. */
   studentId?: string;
   /** Ignore this appointment when checking conflicts (used while rescheduling it). */
-  ignoreAppointmentId?: string;
+  ignoreAppointmentId?: string | undefined;
 }
 
 /** Every 1-hour slot a tutor offers on a date, with whether it can be booked. */
